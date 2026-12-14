@@ -17,6 +17,28 @@ mode = "play"
 generation = 0
 
 
+def normalize_reasoning(body):
+    try:
+        payload = json.loads(body)
+    except (ValueError, UnicodeError):
+        return body
+    if not isinstance(payload, dict):
+        return body
+    messages = payload.get("messages")
+    if not isinstance(messages, list):
+        return body
+    changed = False
+    for message in messages:
+        if not isinstance(message, dict) or message.get("role") != "assistant":
+            continue
+        if "reasoning" in message:
+            alias = message.pop("reasoning")
+            if not message.get("reasoning_content"):
+                message["reasoning_content"] = alias
+            changed = True
+    return json.dumps(payload, ensure_ascii=True, separators=(",", ":")).encode() if changed else body
+
+
 def retry_delay(attempt, retry_after):
     try:
         minimum = float(retry_after)
@@ -83,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             if not self.client_closed():
-                self.forward(body, deadline, upstream)
+                self.forward(normalize_reasoning(body), deadline, upstream)
         except (BrokenPipeError, ConnectionResetError):
             return
         finally:
@@ -157,4 +179,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1", 18765), Handler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", 18767), Handler).serve_forever()

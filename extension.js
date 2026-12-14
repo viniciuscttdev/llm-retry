@@ -9,7 +9,7 @@ const { spawn } = require('node:child_process');
 function control(command) {
   return new Promise((resolve, reject) => {
     const request = http.request({
-      host: '127.0.0.1', port: 18765, path: '/control',
+      host: '127.0.0.1', port: 18766, path: '/control',
       method: command ? 'POST' : 'GET', timeout: 1500,
       headers: command ? { 'X-LLM-Control': command } : {},
     }, response => {
@@ -46,7 +46,7 @@ async function ensureServer(context) {
 
 const userDir = path.join(os.homedir(), 'Library', 'Application Support', 'Code', 'User');
 const routesFile = path.join(userDir, 'llm-retry-routes.json');
-const localBase = 'http://127.0.0.1:18765/';
+const localBase = 'http://127.0.0.1:18767/';
 const publicNim = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
 async function atomicWrite(file, content) {
@@ -76,6 +76,12 @@ async function configureModels() {
     if (model.id === 'moonshotai/kimi-k3.1-pro' &&
         [18763, 18764].some(port => address === 'http://127.0.0.1:' + port + '/v1/chat/completions')) {
       address = publicNim;
+    }
+    const previousBase = ['http://127.0.0.1:18765/', 'http://127.0.0.1:18766/']
+      .find(base => address.startsWith(base));
+    if (previousBase) {
+      address = routes[address.slice(previousBase.length).split('/')[0]];
+      if (typeof address !== 'string') continue;
     }
     const url = new URL(address);
     if (url.protocol !== 'https:' || !/(^|\.)nvidia\.com$/.test(url.hostname) ||
