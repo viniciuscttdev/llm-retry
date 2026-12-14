@@ -6,3 +6,4 @@
 - 2026-12-14 · Versão 1.0.2 usa a porta 18764 para evitar a reutilização do processo anterior, cujo encerramento foi bloqueado pelo ambiente.
 - 2026-12-14 · extension.js, proxy.py e package.json · LLM Retry agora atende os modelos NVIDIA OpenAI Compatible, com migração da rota anterior do Kimi e identificação de cada endpoint pela URL original.
 - 2026-12-14 · README.md · Documentadas a instalação por VSIX, a política de retry, os controles e a restauração das rotas.
+- 2026-12-14 · README.md · Expanded the English documentation with observed NIM queue failures, request flow, retry timing, control behavior, compatibility, and rollback.
