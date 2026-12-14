@@ -1,0 +1,8 @@
+# Progresso
+
+- 2026-12-14 · Extensão do VS Code para controlar retries do Kimi em uma rota local exclusiva.
+- 2026-12-14 · extension.js, proxy.py e package.json · Adicionados controles Play, Pause e Stop, verificação do NIM e atualização exclusiva da URL do Kimi.
+- 2026-12-14 · proxy.py e extension.js · Corrigida a sondagem sem credenciais. O NIM devolvia 400 para corpo vazio e devolve 401 para um pedido completo. A interface passou a informar o status HTTP ou erro de conexão.
+- 2026-12-14 · Versão 1.0.2 usa a porta 18764 para evitar a reutilização do processo anterior, cujo encerramento foi bloqueado pelo ambiente.
+- 2026-12-14 · extension.js, proxy.py e package.json · LLM Retry agora atende os modelos NVIDIA OpenAI Compatible, com migração da rota anterior do Kimi e identificação de cada endpoint pela URL original.
+- 2026-12-14 · README.md · Documentadas a instalação por VSIX, a política de retry, os controles e a restauração das rotas.
