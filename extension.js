@@ -5,11 +5,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { createHash, randomUUID } = require('node:crypto');
 const { spawn } = require('node:child_process');
+const localBase = 'http://127.0.0.1:18767/';
 
 function control(command) {
   return new Promise((resolve, reject) => {
-    const request = http.request({
-      host: '127.0.0.1', port: 18766, path: '/control',
+    const request = http.request(new URL('control', localBase), {
       method: command ? 'POST' : 'GET', timeout: 1500,
       headers: command ? { 'X-LLM-Control': command } : {},
     }, response => {
@@ -46,7 +46,6 @@ async function ensureServer(context) {
 
 const userDir = path.join(os.homedir(), 'Library', 'Application Support', 'Code', 'User');
 const routesFile = path.join(userDir, 'llm-retry-routes.json');
-const localBase = 'http://127.0.0.1:18767/';
 const publicNim = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
 async function atomicWrite(file, content) {

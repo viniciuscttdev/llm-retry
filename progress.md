@@ -9,3 +9,4 @@
 - 2026-12-14 · README.md · Expanded the English documentation with observed NIM queue failures, request flow, retry timing, control behavior, compatibility, and rollback.
 - 2026-12-14 · proxy.py e extension.js · Normalizado o alias de raciocínio exclusivamente no GLM 5.3 Flash após erros HTTP 400 de campo duplicado. A porta 18766 evita reutilizar o processo da versão anterior.
 - 2026-12-14 · proxy.py e extension.js · Normalização aplicada a todos os modelos NVIDIA roteados, com migração das rotas locais de versões 1.1.0 e 1.1.1.
+- 2026-12-14 · extension.js · Corrigido endereço do canal de controle: a versão 1.1.2 iniciava o proxy em 18767, mas consultava a porta anterior. Controle e rota de inferência agora usam a mesma URL base.
